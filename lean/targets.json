@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-113242-40F3-BhattPrimeClusterLengths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e433b794ca78817283158cd6811200f117973106d69bab39a5d33cf897990773",
+      "source": {
+        "revision": "62eee6e4a57952a091cfc4743ba46d2040f91182",
+        "path": "README.md",
+        "sha256": "7551aa718d8923732bf1918af7f883d0aa67288ab61d019d34c640fbe3f47b1d",
+        "authors": [
+          "Jwalin Bhatt"
+        ],
+        "locator": "OEIS A402276, revision thirteen, lines two through five, nine through thirteen and thirty, the counts, linked table, examples and offset",
+        "prior_credit": "Jwalin Bhatt supplied the sequence, the four examples and the table of ten thousand counts. His related A402275 measures the distance between the endpoints."
+      },
+      "reading": {
+        "en": {
+          "statement": "List the primes in increasing order. For an integer gap limit $d\\ge 1$, split the list at every gap strictly larger than $d$ and nowhere else. Call each resulting maximal block a cluster and count its length in primes. Number the clusters from $1$.\n\nAt $d=10$, let $a(n)$ be the length of cluster $n$. For every $1\\le n\\le 10000$, $a(n)$ equals row $n$ of Jwalin Bhatt’s table linked in A402276. The target contains all ten thousand counts. The list starts with $30,16,1,15,4,25$.\n\nThe first cluster runs from $2$ through $113$ and has length $30$. The second runs from $127$ through $199$ and has length $16$. The third consists of $211$ alone. The sixth runs from $331$ through $467$ and has length $25$.",
+          "title": "The first ten thousand prime clusters with gaps at most ten",
+          "value": "Checking the counts together with the outer gaps fixes the position of every cluster, including singletons."
+        },
+        "zh": {
+          "statement": "把所有素数从小到大排列。给定正整数间隔上限 $d$，恰在相邻素数之差严格大于 $d$ 的地方断开。所得每个极大连续段称为一簇，长度为其中的素数个数。各簇从 $1$ 开始编号。\n\n当 $d=10$ 时，用 $a(n)$ 表示第 $n$ 簇的长度。对每个 $1\\le n\\le 10000$，$a(n)$ 等于 Jwalin Bhatt 在 A402276 所附数表的第 $n$ 行。命题声明中含全部一万项，前六项为 $30,16,1,15,4,25$。\n\n第一簇从 $2$ 到 $113$，长 $30$。第二簇从 $127$ 到 $199$，长 $16$。第三簇只有 $211$。第六簇从 $331$ 到 $467$，长 $25$。",
+          "title": "相邻间隔不超过十的前一万个素数簇的长度",
+          "value": "逐簇核对长度和两端的间隔，可以确定每簇的位置，包括只有一个素数的情形。"
+        }
+      }
+    }
+  }
 }
