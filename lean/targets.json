@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "e433b794ca78817283158cd6811200f117973106d69bab39a5d33cf897990773",
-      "source": {
-        "revision": "62eee6e4a57952a091cfc4743ba46d2040f91182",
-        "path": "README.md",
-        "sha256": "7551aa718d8923732bf1918af7f883d0aa67288ab61d019d34c640fbe3f47b1d",
-        "authors": [
-          "Jwalin Bhatt"
-        ],
-        "locator": "OEIS A402276, revision thirteen, lines two through five, nine through thirteen and thirty, the counts, linked table, examples and offset",
-        "prior_credit": "Jwalin Bhatt supplied the sequence, the four examples and the table of ten thousand counts. His related A402275 measures the distance between the endpoints."
-      },
       "reading": {
         "en": {
           "statement": "List the primes in increasing order. For an integer gap limit $d\\ge 1$, split the list at every gap strictly larger than $d$ and nowhere else. Call each resulting maximal block a cluster and count its length in primes. Number the clusters from $1$.\n\nAt $d=10$, let $a(n)$ be the length of cluster $n$. For every $1\\le n\\le 10000$, $a(n)$ equals row $n$ of Jwalin Bhatt’s table linked in A402276. The target contains all ten thousand counts. The list starts with $30,16,1,15,4,25$.\n\nThe first cluster runs from $2$ through $113$ and has length $30$. The second runs from $127$ through $199$ and has length $16$. The third consists of $211$ alone. The sixth runs from $331$ through $467$ and has length $25$.",
@@ -35,7 +23,43 @@
           "title": "相邻间隔不超过十的前一万个素数簇的长度",
           "value": "逐簇核对长度和两端的间隔，可以确定每簇的位置，包括只有一个素数的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Row k in the target corresponds to source row k plus one. Each count is the character code minus sixty-four in a block of two hundred. Summing the preceding lengths gives the starting prime index. The first, second, third and sixth examples use indices zero, one, two and five.",
+        "correspondence": {
+          "conclusion": "Every encoded length describes the full cluster at its position, including the four stated endpoint checks.",
+          "correspondence": "The prime index starts at zero. A positive length n gives n minus one internal gaps. The left condition allows the initial index or a preceding gap above the limit. The right condition requires the following gap above the limit. Both conditions are needed for a maximal block. Singletons have no internal gaps. Row k in the target corresponds to source row k plus one. Each count is the character code minus sixty-four in a block of two hundred. Summing the preceding lengths gives the starting prime index. The first, second, third and sixth examples use indices zero, one, two and five.",
+          "definitions": "Use all positive primes in increasing order. A gap equal to the limit is allowed. A cluster includes both endpoints and cannot be extended on either side. The first cluster starts at two.",
+          "hypotheses": "All ten thousand zero-based indices with gap limit ten.",
+          "reviewer": "site-review-thrnm0YgIzjcLP76zfpnke7OMgc4kQr-lS5bPDLnrtE",
+          "scope": "Row k in the target corresponds to source row k plus one. Each count is the character code minus sixty-four in a block of two hundred. Summing the preceding lengths gives the starting prime index. The first, second, third and sixth examples use indices zero, one, two and five.",
+          "source_statement": "List the primes in increasing order. For an integer gap limit $d\\ge 1$, split the list at every gap strictly larger than $d$ and nowhere else. Call each resulting maximal block a cluster and count its length in primes. Number the clusters from $1$.\n\nAt $d=10$, let $a(n)$ be the length of cluster $n$. For every $1\\le n\\le 10000$, $a(n)$ equals row $n$ of Jwalin Bhatt’s table linked in A402276. The target contains all ten thousand counts. The list starts with $30,16,1,15,4,25$.\n\nThe first cluster runs from $2$ through $113$ and has length $30$. The second runs from $127$ through $199$ and has length $16$. The third consists of $211$ alone. The sixth runs from $331$ through $467$ and has length $25$."
+        },
+        "dependencies": "Natural numbers, the increasing enumeration of primes, consecutive gaps, finite sums and list indices.",
+        "domains": "Use all positive primes in increasing order. A gap equal to the limit is allowed. A cluster includes both endpoints and cannot be extended on either side. The first cluster starts at two.",
+        "evidence": {
+          "audit_sha256": "2eda0121d81f8025e6aafebb97974676d51e572d057d23807c502aacdbc3bbc9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c394281939695165042bd6d72c13f0a18d07d6bce597c85673221b1ed8a05b49"
+        },
+        "nonvacuity": "The gap before 211 and the gap after it are both twelve, so it forms the third cluster by itself.",
+        "preparer": "site-publication-62eee6e4a57952a091cfc4743ba46d2040f91182",
+        "reviewer": "site-review-thrnm0YgIzjcLP76zfpnke7OMgc4kQr-lS5bPDLnrtE",
+        "source_sha256": "7551aa718d8923732bf1918af7f883d0aa67288ab61d019d34c640fbe3f47b1d",
+        "target_digest": "e433b794ca78817283158cd6811200f117973106d69bab39a5d33cf897990773"
+      },
+      "source": {
+        "authors": [
+          "Jwalin Bhatt"
+        ],
+        "locator": "OEIS A402276, revision thirteen, lines two through five, nine through thirteen and thirty, the counts, linked table, examples and offset",
+        "path": "README.md",
+        "prior_credit": "Jwalin Bhatt supplied the sequence, the four examples and the table of ten thousand counts. His related A402275 measures the distance between the endpoints.",
+        "revision": "62eee6e4a57952a091cfc4743ba46d2040f91182",
+        "sha256": "7551aa718d8923732bf1918af7f883d0aa67288ab61d019d34c640fbe3f47b1d"
+      },
+      "state": "ready",
+      "target_digest": "e433b794ca78817283158cd6811200f117973106d69bab39a5d33cf897990773"
     }
   }
 }
